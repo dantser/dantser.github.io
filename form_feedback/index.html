@@ -111,8 +111,6 @@
         </div>
       </div>
 
-      <div class="toast" id="toast">Сообщение с кнопкой удалено — в чат ничего не приходит</div>
-
       <div class="feed" id="feed">
         <div class="date">03 December</div>
         <div class="msg">
@@ -136,7 +134,6 @@
             </div>
           </div>
         </div>
-        <div class="gone" id="gone">Сообщение с кнопкой «Оценить» удалено после отправки формы</div>
       </div>
 
       <div class="composer">
@@ -201,10 +198,6 @@
     if (!rate) { $('err').textContent = 'Выберите оценку от 1 до 5'; return; }
     $('scrim').classList.remove('open');
     $('rateMsg').style.display = 'none';
-    $('gone').style.display = 'block';
-    var t = $('toast');
-    t.style.display = 'block';
-    setTimeout(function () { t.style.display = 'none'; }, 2600);
   });
 
   $('reset').addEventListener('click', function () {
@@ -214,8 +207,6 @@
     $('err').textContent = '';
     $('scrim').classList.remove('open');
     $('rateMsg').style.display = 'flex';
-    $('gone').style.display = 'none';
-    $('toast').style.display = 'none';
   });
 </script>
 </body>
