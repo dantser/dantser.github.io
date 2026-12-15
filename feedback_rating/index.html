@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прототип: оценка и отзыв в чате</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #C9D3DC; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #17212B; -webkit-font-smoothing: antialiased; }
+  .stage { min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; gap: 32px; padding: 24px; flex-wrap: wrap; }
+  .phone { width: 390px; max-width: 100%; height: min(844px, calc(100vh - 48px)); min-height: 600px; background: #E3E9EE; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 12px 40px rgba(23,33,43,.18); }
+  .head { height: 64px; flex: none; padding: 0 12px 0 16px; display: flex; align-items: center; gap: 12px; background: #fff; border-bottom: 1px solid #D5DCE2; }
+  .ava { width: 40px; height: 40px; border-radius: 20px; background: #3A7BD5; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; flex: none; }
+  .head .t { flex: 1; min-width: 0; }
+  .head .t b { display: block; font-size: 16px; font-weight: 600; }
+  .head .t span { font-size: 13px; color: #5C6773; }
+  .icon-btn { width: 44px; height: 44px; border: 0; background: transparent; border-radius: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #5C6773; }
+  .icon-btn:hover { background: #EEF2F5; }
+  .feed { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .feed > :first-child { margin-top: auto; }
+  .chip { align-self: center; font-size: 12px; color: #4A5562; background: rgba(255,255,255,.7); padding: 4px 10px; border-radius: 10px; }
+  .group { display: flex; flex-direction: column; gap: 6px; max-width: 310px; }
+  .bot { background: #fff; border-radius: 14px 14px 14px 4px; padding: 8px 12px; font-size: 15px; line-height: 1.4; }
+  .me-row { display: flex; justify-content: flex-end; }
+  .me { max-width: 280px; background: #D6F0DD; border-radius: 14px 14px 4px 14px; padding: 8px 12px; font-size: 15px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+  .who { font-size: 13px; font-weight: 600; color: #1F5FCC; margin-bottom: 2px; }
+  .time { font-size: 11px; color: #6B7785; text-align: right; margin-top: 2px; }
+  .me .time { color: #4A6B52; }
+  .quote { background: #EEF3FA; border-radius: 8px; padding: 4px 8px; margin-bottom: 4px; font-size: 13px; line-height: 1.3; }
+  .me .quote { background: rgba(255,255,255,.55); }
+  .quote b { display: block; color: #1F5FCC; font-weight: 600; }
+  .me .quote b { color: #2F7A45; }
+  .quote span { display: block; color: #4A5562; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stars { color: #C27A00; letter-spacing: 1px; }
+  .kb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .kbtn { height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.85); color: #1F5FCC; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .kbtn:hover { background: #fff; }
+  .composer { flex: none; background: #fff; border-top: 1px solid #D5DCE2; }
+  .reply-bar { display: flex; align-items: center; gap: 10px; padding: 8px 16px 0; font-size: 13px; line-height: 1.3; }
+  .reply-bar div { flex: 1; min-width: 0; }
+  .reply-bar b { display: block; color: #1F5FCC; font-weight: 600; }
+  .reply-bar span { display: block; color: #4A5562; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 8px 8px 12px 16px; }
+  .row input { flex: 1; min-width: 0; height: 44px; border: 0; outline: none; background: transparent; font: inherit; font-size: 15px; color: #17212B; }
+  .row input::placeholder { color: #6B7785; }
+  .send { width: 44px; height: 44px; border: 0; border-radius: 22px; background: #A9B4BF; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .send.on { background: #2F6FDE; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .notes { width: 380px; max-width: 100%; background: #fff; border-radius: 16px; padding: 20px 22px; font-size: 15px; line-height: 1.5; }
+  .notes h1 { font-size: 20px; margin: 0 0 12px; }
+  .notes ol { margin: 0; padding-left: 20px; }
+  .notes li { margin-bottom: 10px; }
+  .notes p { margin: 12px 0 0; color: #4A5562; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="head">
+      <div class="ava" aria-hidden="true">ТС</div>
+      <div class="t"><b>Чат по сделке ТЕСТ-001</b><span>4 участника</span></div>
+      <button class="icon-btn" id="reset" aria-label="Начать сначала" title="Начать сначала">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      </button>
+    </div>
+
+    <div class="feed" id="feed">
+      <div class="chip">Сегодня</div>
+
+      <div class="me-row"><div class="me">Спасибо, акт получили, всё в порядке.<div class="time">10:38</div></div></div>
+
+      <div class="group">
+        <div class="bot">
+          <div class="who">Бот поддержки</div>
+          <div>Заявка <b>ТЕСТ-001</b> на сумму <b>15 000 USD</b>.</div>
+          <div id="askText">Пожалуйста, оцените качество обслуживания. Ваше мнение поможет нам стать лучше</div>
+          <div id="rateText" hidden>Оценка: <span class="stars" id="stars"></span> (<span id="rateNum"></span>/5)</div>
+          <div class="time">10:40</div>
+        </div>
+        <div class="kb" id="rateKb">
+          <button class="kbtn" data-rate="1" aria-label="Оценка 1 из 5">1 ★</button>
+          <button class="kbtn" data-rate="2" aria-label="Оценка 2 из 5">2 ★</button>
+          <button class="kbtn" data-rate="3" aria-label="Оценка 3 из 5">3 ★</button>
+          <button class="kbtn" data-rate="4" aria-label="Оценка 4 из 5">4 ★</button>
+          <button class="kbtn" data-rate="5" aria-label="Оценка 5 из 5">5 ★</button>
+        </div>
+      </div>
+
+      <div class="group" id="thanks" hidden>
+        <div class="bot">
+          <div class="who">Бот поддержки</div>
+          <div class="quote"><b>Бот поддержки</b><span>Заявка ТЕСТ-001 на сумму 15 000 USD…</span></div>
+          <div id="thanksLong">Спасибо за оценку! Если хотите рассказать подробнее, оставьте отзыв.</div>
+          <div id="thanksShort" hidden>Спасибо за оценку!</div>
+          <div class="time">10:41</div>
+        </div>
+        <button class="kbtn" id="reviewBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Оставить отзыв
+        </button>
+      </div>
+
+      <div class="group" id="prompt" hidden>
+        <div class="bot">
+          <div class="who">Бот поддержки</div>
+          <div>Напишите, пожалуйста, ваш отзыв в ответ на это сообщение</div>
+          <div class="time">10:41</div>
+        </div>
+      </div>
+
+      <div class="me-row" id="reviewMsg" hidden>
+        <div class="me">
+          <div class="quote"><b>Бот поддержки</b><span>Удалённое сообщение</span></div>
+          <div id="reviewText"></div>
+          <div class="time">10:42</div>
+        </div>
+      </div>
+
+      <div class="group" id="done" hidden>
+        <div class="bot">
+          <div class="who">Бот поддержки</div>
+          <div class="quote"><b>Клиент</b><span id="doneQuote"></span></div>
+          <div>Спасибо за отзыв!</div>
+          <div class="time">10:42</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="reply-bar" id="replyBar" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5FCC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></svg>
+        <div><b>Ответ: Бот поддержки</b><span>Напишите, пожалуйста, ваш отзыв в ответ на это сообщение</span></div>
+      </div>
+      <form class="row" id="form">
+        <label for="msg" class="sr">Сообщение</label>
+        <input id="msg" autocomplete="off" placeholder="Сообщение" disabled>
+        <button class="send" id="send" aria-label="Отправить" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h1>Оценка и отзыв в чате</h1>
+    <ol>
+      <li>После закрытия сделки бот пишет в чат и показывает кнопки 1–5.</li>
+      <li>Клиент нажимает оценку. Кнопки исчезают, оценка остаётся в сообщении. Бот отвечает «Спасибо за оценку!» и показывает кнопку «Оставить отзыв».</li>
+      <li>Нажал «Оставить отзыв» — кнопка исчезает, бот просит написать отзыв в ответ на его сообщение. Поле ввода сразу в режиме ответа.</li>
+      <li>Отправил отзыв — просьба удаляется, бот отвечает «Спасибо за отзыв!». Оценка и отзыв уходят в Битрикс.</li>
+    </ol>
+    <p>Не нажал «Оставить отзыв» — ничего не происходит, оценка уже сохранена.</p>
+    <p>Начать заново — круглая стрелка вверху экрана.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var feed = $('feed'), input = $('msg'), send = $('send');
+  var step = 'rate';
+
+  function show(id, on) { $(id).hidden = !on; }
+  function scrollDown() { feed.scrollTop = feed.scrollHeight; }
+  function syncSend() {
+    var ok = step === 'prompt' && input.value.trim().length > 0;
+    send.disabled = !ok;
+    send.classList.toggle('on', ok);
+  }
+
+  function setStep(next) {
+    step = next;
+    show('askText', step === 'rate');
+    show('rateText', step !== 'rate');
+    show('rateKb', step === 'rate');
+    show('thanks', step !== 'rate');
+    show('thanksLong', step === 'rated');
+    show('thanksShort', step === 'prompt' || step === 'done');
+    show('reviewBtn', step === 'rated');
+    show('prompt', step === 'prompt');
+    show('replyBar', step === 'prompt');
+    show('reviewMsg', step === 'done');
+    show('done', step === 'done');
+    input.disabled = step !== 'prompt';
+    input.placeholder = step === 'prompt' ? 'Напишите отзыв…' : 'Сообщение';
+    if (step !== 'prompt') input.value = '';
+    syncSend();
+    scrollDown();
+    if (step === 'prompt') input.focus();
+  }
+
+  document.querySelectorAll('[data-rate]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = Number(b.getAttribute('data-rate'));
+      $('stars').textContent = '★'.repeat(r) + '☆'.repeat(5 - r);
+      $('rateNum').textContent = r;
+      setStep('rated');
+    });
+  });
+  $('reviewBtn').addEventListener('click', function () { setStep('prompt'); });
+  input.addEventListener('input', syncSend);
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = input.value.trim();
+    if (step !== 'prompt' || !t) return;
+    $('reviewText').textContent = t;
+    $('doneQuote').textContent = t;
+    setStep('done');
+  });
+  $('reset').addEventListener('click', function () { setStep('rate'); });
+  setStep('rate');
+})();
+</script>
+</body>
+</html>
