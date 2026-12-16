@@ -6,32 +6,32 @@
 <title>Макет: форма оценки качества обслуживания</title>
 <style>
   :root, body.light {
-    --page: #dfe3e8; --win: #ffffff; --win-border: #d9dde3; --side-border: #eceff2;
-    --chat-bg: #eef0f3; --pill: #ffffff; --pill-shadow: 0 1px 2px rgba(20,24,31,.08);
-    --text: #1d2129; --muted: #6b717b; --soft: #8a9099;
-    --kbtn: #ffffff; --kbtn-hover: #f4f5f7; --kbtn-text: #1d2129;
-    --input: #ffffff; --round: #ffffff; --icon: #5b616b;
+    --page: #dfe3e8; --win: #ffffff; --win-border: #d9dde3; --side-border: #e7e9ec;
+    --chat-bg: #e6ebee; --dots: #d3d7dd; --pill: #ffffff; --pill-shadow: 0 1px 2px rgba(20,24,31,.08);
+    --text: #1d2129; --muted: #707579; --soft: #8a9099;
+    --kbtn: #ffffff; --kbtn-hover: #f4f5f7; --kbtn-text: #3390ec;
+    --input: #ffffff; --round: #ffffff; --icon: #707579;
     --scrim: rgba(20,24,31,.35);
     --app: #ffffff; --app-border: #e3e6ea; --apphead: #f7f8fa;
     --field: #f4f5f7; --field-border: #e1e4e8; --field-hover: #c9ced5;
     --accent: #6c5ce7; --accent-hover: #5b4bd8;
     --star-off: #d3d7dd; --star-on: #f5b301;
-    --name-lf: #b23fa3; --name-d: #b46e14; --check: #6c5ce7;
-    --sel: #6c5ce7; --err: #d64545;
+    --name-lf: #3e9a3a; --name-d: #3e9a3a; --check: #3390ec;
+    --sel: #3390ec; --err: #d64545;
   }
   body.dark {
-    --page: #000000; --win: #17191e; --win-border: #2a2d34; --side-border: #24272d;
-    --chat-bg: #17191e; --pill: #24272e; --pill-shadow: none;
-    --text: #f2f3f5; --muted: #9a9fa8; --soft: #8c919a;
-    --kbtn: #262930; --kbtn-hover: #2f333b; --kbtn-text: #ffffff;
-    --input: #24272e; --round: #24272e; --icon: #dfe2e6;
+    --page: #000000; --win: #151d27; --win-border: #222b36; --side-border: #1d2631;
+    --chat-bg: #151d27; --dots: #3a424d; --pill: #26303c; --pill-shadow: none;
+    --text: #f2f3f5; --muted: #8a96a3; --soft: #8c919a;
+    --kbtn: #1d2936; --kbtn-hover: #253344; --kbtn-text: #ffffff;
+    --input: #26303c; --round: #26303c; --icon: #dfe5ec;
     --scrim: rgba(0,0,0,.45);
     --app: #1c1e24; --app-border: #2e3139; --apphead: #23262d;
     --field: #262930; --field-border: #353841; --field-hover: #4a4e59;
     --accent: #7c6cf0; --accent-hover: #8a7cf3;
     --star-off: #4a4e59; --star-on: #f5b301;
-    --name-lf: #ea9fe0; --name-d: #e2ab62; --check: #a89cf7;
-    --sel: #8b7cf6; --err: #ec6b6b;
+    --name-lf: #6fcf6f; --name-d: #6fcf6f; --check: #5aa5f0;
+    --sel: #2d5ea8; --err: #ec6b6b;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--page); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
@@ -39,7 +39,7 @@
   .win { position: relative; width: 100%; max-width: 980px; height: min(760px, calc(100vh - 48px)); background: var(--win); border-radius: 22px; display: flex; overflow: hidden; border: 1px solid var(--win-border); }
   .side { width: 76px; flex: none; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px; border-right: 1px solid var(--side-border); background: var(--win); }
   .dots { display: flex; gap: 7px; margin-bottom: 8px; }
-  .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--star-off); display: block; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--dots); display: block; }
   .av { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 20px; color: #fff; flex: none; }
   .av.sel { outline: 3px solid var(--sel); outline-offset: 3px; }
   .main { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; background: var(--chat-bg); }
@@ -118,16 +118,16 @@
       <div class="dots"><i></i><i></i><i></i></div>
       <div class="av" style="background:#c68b2c">K</div>
       <div class="av" style="background:#6c7a89">B</div>
-      <div class="av sel" style="background:#d56fc8">L</div>
-      <div class="av" style="background:#4fa3dd">L</div>
-      <div class="av" style="background:#e8895a">T</div>
-      <div class="av" style="background:#4cb9a0">B</div>
+      <div class="av sel" style="background:#e07bd3">L</div>
+      <div class="av" style="background:#5cb9f2">L</div>
+      <div class="av" style="background:#f39b6b">T</div>
+      <div class="av" style="background:#5fd0b4">B</div>
     </aside>
 
     <section class="main">
       <div class="top">
         <div class="pill chat">
-          <div class="av" style="background:#d56fc8">L</div>
+          <div class="av" style="background:#e07bd3">L</div>
           <div style="min-width:0">
             <div class="ttl">Lazarus Finance — ООО «Пример»</div>
             <div class="sub">3 members</div>
@@ -142,7 +142,7 @@
       <div class="feed" id="feed">
         <div class="date">03 December</div>
         <div class="msg">
-          <div class="av" style="background:#c98d3a">D</div>
+          <div class="av" style="background:#6fb26f">D</div>
           <div class="body">
             <div class="name"><span style="color:var(--name-d)">D</span><span class="time"><svg viewBox="0 0 16 10" fill="none" stroke="var(--check)" stroke-width="1.5"><path d="M1 5l3 3 6-7M6 8l1 0 7-7"/></svg>12:39</span></div>
             <div class="text">Спасибо, акт получили</div>
@@ -151,7 +151,7 @@
 
         <div class="date">07 December</div>
         <div class="msg" id="rateMsg">
-          <div class="av" style="background:#d56fc8">L</div>
+          <div class="av" style="background:#e07bd3">L</div>
           <div class="body">
             <div class="name"><span style="color:var(--name-lf)">Lazarus Finance</span><span class="time">16:18</span></div>
             <div class="text">Пожалуйста, оцените качество обслуживания. Ваше мнение поможет нам стать лучше</div>
@@ -173,7 +173,7 @@
       <div class="scrim" id="scrim">
         <div class="app" role="dialog" aria-label="Оценка обслуживания">
           <div class="apphead">
-            <div class="av" style="background:#d56fc8">L</div>
+            <div class="av" style="background:#e07bd3">L</div>
             <div class="ttl">Lazarus Finance</div>
             <button class="x" id="closeApp" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
