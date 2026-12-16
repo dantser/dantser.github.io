@@ -5,127 +5,159 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Макет: форма оценки качества обслуживания</title>
 <style>
+  :root, body.light {
+    --page: #dfe3e8; --win: #ffffff; --win-border: #d9dde3; --side-border: #eceff2;
+    --chat-bg: #eef0f3; --pill: #ffffff; --pill-shadow: 0 1px 2px rgba(20,24,31,.08);
+    --text: #1d2129; --muted: #6b717b; --soft: #8a9099;
+    --kbtn: #ffffff; --kbtn-hover: #f4f5f7; --kbtn-text: #1d2129;
+    --input: #ffffff; --round: #ffffff; --icon: #5b616b;
+    --scrim: rgba(20,24,31,.35);
+    --app: #ffffff; --app-border: #e3e6ea; --apphead: #f7f8fa;
+    --field: #f4f5f7; --field-border: #e1e4e8; --field-hover: #c9ced5;
+    --accent: #6c5ce7; --accent-hover: #5b4bd8;
+    --star-off: #d3d7dd; --star-on: #f5b301;
+    --name-lf: #b23fa3; --name-d: #b46e14; --check: #6c5ce7;
+    --sel: #6c5ce7; --err: #d64545;
+  }
+  body.dark {
+    --page: #000000; --win: #17191e; --win-border: #2a2d34; --side-border: #24272d;
+    --chat-bg: #17191e; --pill: #24272e; --pill-shadow: none;
+    --text: #f2f3f5; --muted: #9a9fa8; --soft: #8c919a;
+    --kbtn: #262930; --kbtn-hover: #2f333b; --kbtn-text: #ffffff;
+    --input: #24272e; --round: #24272e; --icon: #dfe2e6;
+    --scrim: rgba(0,0,0,.45);
+    --app: #1c1e24; --app-border: #2e3139; --apphead: #23262d;
+    --field: #262930; --field-border: #353841; --field-hover: #4a4e59;
+    --accent: #7c6cf0; --accent-hover: #8a7cf3;
+    --star-off: #4a4e59; --star-on: #f5b301;
+    --name-lf: #ea9fe0; --name-d: #e2ab62; --check: #a89cf7;
+    --sel: #8b7cf6; --err: #ec6b6b;
+  }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #000; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; height: 100%; background: var(--page); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
   .stage { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .win { position: relative; width: 100%; max-width: 980px; height: min(760px, calc(100vh - 48px)); background: #151d27; border-radius: 22px; display: flex; overflow: hidden; border: 1px solid #222b36; }
-  .side { width: 76px; flex: none; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px; border-right: 1px solid #1d2631; }
+  .win { position: relative; width: 100%; max-width: 980px; height: min(760px, calc(100vh - 48px)); background: var(--win); border-radius: 22px; display: flex; overflow: hidden; border: 1px solid var(--win-border); }
+  .side { width: 76px; flex: none; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px; border-right: 1px solid var(--side-border); background: var(--win); }
   .dots { display: flex; gap: 7px; margin-bottom: 8px; }
-  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #3a424d; display: block; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--star-off); display: block; }
   .av { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 20px; color: #fff; flex: none; }
-  .av.sel { outline: 3px solid #2d5ea8; outline-offset: 3px; }
-  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; }
+  .av.sel { outline: 3px solid var(--sel); outline-offset: 3px; }
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; background: var(--chat-bg); }
   .top { display: flex; gap: 10px; padding: 12px 14px; position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
-  .pill { background: #26303c; border-radius: 22px; height: 44px; display: flex; align-items: center; padding: 0 14px; gap: 10px; }
+  .pill { background: var(--pill); box-shadow: var(--pill-shadow); border-radius: 22px; height: 44px; display: flex; align-items: center; padding: 0 14px; gap: 10px; }
   .pill.chat { padding-left: 4px; min-width: 0; flex: 1 1 auto; max-width: 360px; }
   .pill .av { width: 36px; height: 36px; font-size: 15px; }
   .ttl { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sub { font-size: 12px; color: #8a96a3; }
-  .pill.ic { gap: 16px; margin-left: auto; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pill.ic { gap: 16px; margin-left: auto; color: var(--icon); }
   .feed { flex: 1; overflow-y: auto; padding: 76px 22px 16px 16px; display: flex; flex-direction: column; justify-content: flex-end; }
-  .date { text-align: center; color: #8a96a3; font-size: 13px; font-weight: 600; margin: 14px 0; }
+  .date { text-align: center; color: var(--muted); font-size: 13px; font-weight: 600; margin: 14px 0; }
   .msg { display: flex; gap: 10px; margin-bottom: 14px; }
   .msg .av { width: 34px; height: 34px; font-size: 14px; }
   .body { flex: 1; min-width: 0; }
   .name { font-size: 13px; font-weight: 600; margin-bottom: 2px; display: flex; justify-content: space-between; }
-  .time { color: #8a96a3; font-weight: 400; font-size: 12px; display: flex; align-items: center; gap: 4px; }
+  .time { color: var(--muted); font-weight: 400; font-size: 12px; display: flex; align-items: center; gap: 4px; }
   .time svg { width: 16px; height: 10px; }
-  .text { font-size: 14px; line-height: 1.45; color: #f2f5f8; max-width: 560px; }
+  .text { font-size: 14px; line-height: 1.45; color: var(--text); max-width: 560px; }
   .kb { margin-top: 8px; max-width: 560px; }
-  .kbtn { position: relative; width: 100%; height: 36px; border: 0; border-radius: 8px; background: #1d2936; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .kbtn:hover { background: #253344; }
+  .kbtn { position: relative; width: 100%; height: 36px; border: 0; border-radius: 8px; background: var(--kbtn); box-shadow: var(--pill-shadow); color: var(--kbtn-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .kbtn:hover { background: var(--kbtn-hover); }
   .kbtn svg { position: absolute; top: 5px; right: 6px; width: 10px; height: 10px; }
-  .composer { display: flex; align-items: center; gap: 10px; padding: 10px 14px 14px; }
-  .round { width: 44px; height: 44px; border-radius: 50%; background: #26303c; display: flex; align-items: center; justify-content: center; flex: none; }
+  .composer { display: flex; align-items: center; gap: 10px; padding: 10px 14px 14px; color: var(--icon); }
+  .round { width: 44px; height: 44px; border-radius: 50%; background: var(--round); box-shadow: var(--pill-shadow); display: flex; align-items: center; justify-content: center; flex: none; }
   .round svg { width: 20px; height: 20px; }
-  .input { flex: 1; height: 44px; border-radius: 22px; background: #26303c; display: flex; align-items: center; padding: 0 16px; color: #7d8996; font-size: 14px; }
+  .input { flex: 1; height: 44px; border-radius: 22px; background: var(--input); box-shadow: var(--pill-shadow); display: flex; align-items: center; padding: 0 16px; color: var(--soft); font-size: 14px; }
 
-  .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 5; }
+  .scrim { position: absolute; inset: 0; background: var(--scrim); display: none; align-items: center; justify-content: center; z-index: 5; }
   .scrim.open { display: flex; }
-  .app { width: 380px; max-width: calc(100% - 32px); max-height: calc(100% - 40px); background: #17212b; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #263240; }
-  .apphead { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #1e2a37; }
+  .app { width: 380px; max-width: calc(100% - 32px); max-height: calc(100% - 40px); background: var(--app); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--app-border); box-shadow: 0 12px 40px rgba(20,24,31,.18); }
+  .apphead { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: var(--apphead); }
   .apphead .av { width: 32px; height: 32px; font-size: 13px; }
   .apphead .ttl { flex: 1; font-size: 15px; }
-  .x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #8a96a3; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .x:hover { background: #26323f; }
+  .x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .x:hover { background: var(--field); }
   .x svg { width: 18px; height: 18px; }
   .appbody { padding: 20px 18px 18px; overflow-y: auto; }
   .h { font-size: 19px; font-weight: 600; margin: 0 0 6px; }
-  .p { font-size: 14px; color: #8a96a3; margin: 0 0 20px; line-height: 1.45; }
-  .lbl { font-size: 13px; color: #6ab2f2; font-weight: 600; margin: 0 0 8px; }
-  .rates { display: flex; gap: 8px; }
-  .r { flex: 1; height: 52px; border-radius: 10px; border: 1px solid #2b3a4a; background: #232e3c; color: #fff; font: inherit; font-size: 20px; font-weight: 600; cursor: pointer; }
-  .r:hover { border-color: #3b5168; }
-  .r.on { background: #5288c1; border-color: #5288c1; }
-  .scale { display: flex; justify-content: space-between; font-size: 12px; color: #6d7d8d; margin-top: 6px; }
-  .err { font-size: 13px; color: #ec6b6b; margin-top: 8px; min-height: 0; }
-  textarea { width: 100%; min-height: 104px; resize: vertical; background: #232e3c; border: 1px solid #2b3a4a; border-radius: 10px; color: #fff; font: inherit; font-size: 14px; padding: 10px 12px; outline: none; }
-  textarea:focus { border-color: #5288c1; }
-  textarea::placeholder { color: #6d7d8d; }
+  .p { font-size: 14px; color: var(--muted); margin: 0 0 20px; line-height: 1.45; }
+  .lbl { font-size: 14px; color: var(--text); font-weight: 600; margin: 0 0 8px; }
+  .lbl.opt { font-size: 12px; color: var(--soft); font-weight: 500; }
+  .stars { display: flex; justify-content: center; gap: 6px; }
+  .st { width: 52px; height: 52px; border: 0; background: transparent; padding: 4px; cursor: pointer; color: var(--star-off); border-radius: 10px; transition: transform .08s; }
+  .st svg { width: 100%; height: 100%; display: block; }
+  .st.on { color: var(--star-on); }
+  .st:active { transform: scale(.92); }
+  .st:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--soft); margin: 6px auto 0; max-width: 284px; }
+  .err { font-size: 13px; color: var(--err); margin-top: 8px; text-align: center; }
+  textarea { width: 100%; min-height: 104px; resize: vertical; background: var(--field); border: 1px solid var(--field-border); border-radius: 10px; color: var(--text); font: inherit; font-size: 14px; padding: 10px 12px; outline: none; }
+  textarea:hover { border-color: var(--field-hover); }
+  textarea:focus { border-color: var(--accent); }
+  textarea::placeholder { color: var(--soft); }
   .gap { height: 18px; }
-  .send { width: 100%; height: 48px; border: 0; border-radius: 10px; background: #5288c1; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 20px; }
-  .send:hover { background: #5f95cf; }
+  .send { width: 100%; height: 48px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 20px; }
+  .send:hover { background: var(--accent-hover); }
 
-  .note { position: fixed; left: 50%; transform: translateX(-50%); bottom: 10px; font-size: 12px; color: #6d7d8d; display: flex; gap: 12px; align-items: center; }
-  .note button { background: none; border: 1px solid #333c47; color: #aab4bf; border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .note { position: fixed; left: 50%; transform: translateX(-50%); bottom: 10px; font-size: 12px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+  .note button { background: var(--win); border: 1px solid var(--win-border); color: var(--text); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
 
   @media (max-width: 640px) {
     .stage { padding: 0; }
     .win { height: 100vh; border-radius: 0; border: 0; }
     .side { display: none; }
     .app { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; border: 0; }
-    .scrim { background: #17212b; }
+    .scrim { background: var(--app); }
     .note { bottom: 4px; }
   }
 </style>
 </head>
-<body>
+<body class="light">
 <div class="stage">
   <div class="win">
     <aside class="side">
       <div class="dots"><i></i><i></i><i></i></div>
       <div class="av" style="background:#c68b2c">K</div>
       <div class="av" style="background:#6c7a89">B</div>
-      <div class="av sel" style="background:#e07bd3">L</div>
-      <div class="av" style="background:#5cb9f2">L</div>
-      <div class="av" style="background:#f39b6b">T</div>
-      <div class="av" style="background:#5fd0b4">B</div>
+      <div class="av sel" style="background:#d56fc8">L</div>
+      <div class="av" style="background:#4fa3dd">L</div>
+      <div class="av" style="background:#e8895a">T</div>
+      <div class="av" style="background:#4cb9a0">B</div>
     </aside>
 
     <section class="main">
       <div class="top">
         <div class="pill chat">
-          <div class="av" style="background:#e07bd3">L</div>
+          <div class="av" style="background:#d56fc8">L</div>
           <div style="min-width:0">
             <div class="ttl">Lazarus Finance — ООО «Пример»</div>
             <div class="sub">3 members</div>
           </div>
         </div>
         <div class="pill ic">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dfe5ec" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#dfe5ec"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
         </div>
       </div>
 
       <div class="feed" id="feed">
         <div class="date">03 December</div>
         <div class="msg">
-          <div class="av" style="background:#6fb26f">D</div>
+          <div class="av" style="background:#c98d3a">D</div>
           <div class="body">
-            <div class="name"><span style="color:#6fcf6f">D</span><span class="time"><svg viewBox="0 0 16 10" fill="none" stroke="#5aa5f0" stroke-width="1.5"><path d="M1 5l3 3 6-7M6 8l1 0 7-7"/></svg>12:39</span></div>
+            <div class="name"><span style="color:var(--name-d)">D</span><span class="time"><svg viewBox="0 0 16 10" fill="none" stroke="var(--check)" stroke-width="1.5"><path d="M1 5l3 3 6-7M6 8l1 0 7-7"/></svg>12:39</span></div>
             <div class="text">Спасибо, акт получили</div>
           </div>
         </div>
 
         <div class="date">07 December</div>
         <div class="msg" id="rateMsg">
-          <div class="av" style="background:#e07bd3">L</div>
+          <div class="av" style="background:#d56fc8">L</div>
           <div class="body">
-            <div class="name"><span style="color:#6fcf6f">Lazarus Finance</span><span class="time">16:18</span></div>
+            <div class="name"><span style="color:var(--name-lf)">Lazarus Finance</span><span class="time">16:18</span></div>
             <div class="text">Пожалуйста, оцените качество обслуживания. Ваше мнение поможет нам стать лучше</div>
             <div class="kb">
               <button class="kbtn" id="openApp">Оценить
-                <svg viewBox="0 0 10 10" fill="none" stroke="#c9d3dd" stroke-width="1.4" stroke-linecap="round"><path d="M3 1h6v6M9 1L1 9"/></svg>
+                <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 1h6v6M9 1L1 9"/></svg>
               </button>
             </div>
           </div>
@@ -133,15 +165,15 @@
       </div>
 
       <div class="composer">
-        <div class="round"><svg viewBox="0 0 24 24" fill="none" stroke="#dfe5ec" stroke-width="1.8" stroke-linecap="round"><path d="M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7"/></svg></div>
+        <div class="round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7"/></svg></div>
         <div class="input">Write a message…</div>
-        <div class="round"><svg viewBox="0 0 24 24" fill="none" stroke="#dfe5ec" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <div class="round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div>
       </div>
 
       <div class="scrim" id="scrim">
         <div class="app" role="dialog" aria-label="Оценка обслуживания">
           <div class="apphead">
-            <div class="av" style="background:#e07bd3">L</div>
+            <div class="av" style="background:#d56fc8">L</div>
             <div class="ttl">Lazarus Finance</div>
             <button class="x" id="closeApp" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
@@ -150,19 +182,13 @@
             <p class="p">Пожалуйста, оцените качество обслуживания. Ваше мнение поможет нам стать лучше</p>
 
             <p class="lbl">Ваша оценка</p>
-            <div class="rates" id="rates">
-              <button class="r" data-v="1">1</button>
-              <button class="r" data-v="2">2</button>
-              <button class="r" data-v="3">3</button>
-              <button class="r" data-v="4">4</button>
-              <button class="r" data-v="5">5</button>
-            </div>
+            <div class="stars" id="stars" role="radiogroup" aria-label="Оценка от 1 до 5"></div>
             <div class="scale"><span>плохо</span><span>отлично</span></div>
             <div class="err" id="err"></div>
 
             <div class="gap"></div>
-            <p class="lbl">Комментарий</p>
-            <textarea id="comment" placeholder="Необязательно" maxlength="1000"></textarea>
+            <p class="lbl opt">Комментарий</p>
+            <textarea id="comment" placeholder="Необязательно" maxlength="1000" aria-label="Комментарий, необязательно"></textarea>
 
             <button class="send" id="send">Отправить</button>
           </div>
@@ -172,19 +198,31 @@
   </div>
 </div>
 
-<div class="note"><span>Кликабельный макет</span><button id="reset">Начать заново</button></div>
+<div class="note"><span>Кликабельный макет</span><button id="theme">Тёмная тема</button><button id="reset">Начать заново</button></div>
 
 <script>
-  var rate = 0;
+  var rate = 0, hover = 0;
   var $ = function (id) { return document.getElementById(id); };
-  var rates = document.querySelectorAll('.r');
-
-  rates.forEach(function (b) {
-    b.addEventListener('click', function () {
-      rate = +b.dataset.v;
-      rates.forEach(function (x) { x.classList.toggle('on', +x.dataset.v === rate); });
-      $('err').textContent = '';
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3L2.85 9.45l6.32-.92z"/></svg>';
+  var box = $('stars'), stars = [];
+  for (var i = 1; i <= 5; i++) {
+    var b = document.createElement('button');
+    b.className = 'st'; b.type = 'button'; b.dataset.v = i;
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-label', i + ' из 5');
+    b.innerHTML = STAR; box.appendChild(b); stars.push(b);
+  }
+  function paint() {
+    var n = hover || rate;
+    stars.forEach(function (s) {
+      var v = +s.dataset.v;
+      s.classList.toggle('on', v <= n);
+      s.setAttribute('aria-checked', v === rate ? 'true' : 'false');
     });
+  }
+  stars.forEach(function (s) {
+    s.addEventListener('click', function () { rate = +s.dataset.v; $('err').textContent = ''; paint(); });
+    s.addEventListener('mouseenter', function () { hover = +s.dataset.v; paint(); });
+    s.addEventListener('mouseleave', function () { hover = 0; paint(); });
   });
 
   $('openApp').addEventListener('click', function () { $('scrim').classList.add('open'); });
@@ -196,14 +234,20 @@
     $('rateMsg').style.display = 'none';
   });
 
+  $('theme').addEventListener('click', function () {
+    var dark = document.body.classList.toggle('dark');
+    document.body.classList.toggle('light', !dark);
+    $('theme').textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+  });
+
   $('reset').addEventListener('click', function () {
-    rate = 0;
-    rates.forEach(function (x) { x.classList.remove('on'); });
+    rate = 0; hover = 0; paint();
     $('comment').value = '';
     $('err').textContent = '';
     $('scrim').classList.remove('open');
     $('rateMsg').style.display = 'flex';
   });
+  paint();
 </script>
 </body>
 </html>
